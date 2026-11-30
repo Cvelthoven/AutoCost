@@ -35,12 +35,9 @@ struct ElectricityData
         dMarketPrice,
         dDeliveryCost,
         dEnergyTax,
-        dTotalVariableCost,// No needed to store
         dReductionEngeryTax,
         dFixedDeliveryCost,
-        dNetworkCost,
-        dTotalFixedCost,// not needed to store
-        dTotalCost;// not needed to store
+        dNetworkCost;
 };
 
 //---------------------------------------------------------------------------------------
@@ -60,7 +57,12 @@ public:
     int getILineTotal() const;
     QDate getQdFirstRecordDate() const;
     QDate getQdLastRecordDate() const;
+    int DataToDatabase();
     int ReadFile(QString *strFileName);
+
+    int getIDbRecordsAdded() const;
+
+    int getIDbRecordsFailed() const;
 
 private:
     //-----------------------------------------------------------------------------------
@@ -68,12 +70,17 @@ private:
     //  Private methods
     //
     void ConvertLineToRecord(QString strInputLine);
+    bool InsertElectricityRecord(const ElectricityData &ElecRecord,
+                                 int iPeriodLength,
+                                 QString &strSqlError);
 
     //-----------------------------------------------------------------------------------
     //
     //  Private variables
     //
     int
+        iDbRecordsAdded = 0,
+        iDbRecordsFailed = 0,
         iLineTotal = 0;
 
     QDate

@@ -24,6 +24,8 @@
 //
 #include <QFileDialog>
 
+#include <QDebug>
+
 //---------------------------------------------------------------------------------------
 //
 //  Class DialogUpdateDatabase constructors and destructors
@@ -38,6 +40,8 @@ DialogUpdateDatabase::DialogUpdateDatabase(QWidget *parent)
     //  Setup dialog
     //
     ui->setupUi(this);
+    ui->btDbLoadRecords->setEnabled(false);
+    ui->btReadInputFile->setEnabled(false);
 
     //-----------------------------------------------------------------------------------
     //
@@ -49,6 +53,7 @@ DialogUpdateDatabase::DialogUpdateDatabase(QWidget *parent)
 DialogUpdateDatabase::~DialogUpdateDatabase()
 {
     delete ui;
+    delete reElectricityFileData;
 }
 
 //---------------------------------------------------------------------------------------
@@ -63,7 +68,14 @@ DialogUpdateDatabase::~DialogUpdateDatabase()
 //---------------------------------------------------------------------------------------
 void DialogUpdateDatabase::on_btDbLoadRecords_clicked()
 {
-
+    if (reElectricityFileData->DataToDatabase() == 0)
+    {
+        qDebug() << "Data load succesfull ";
+    }
+    else
+    {
+        qDebug() << "Data load failed ";
+    }
 }
 
 //---------------------------------------------------------------------------------------
@@ -82,6 +94,7 @@ void DialogUpdateDatabase::on_btFileNameBrowse_clicked()
     if (strCsvFileName.length() != 0)
     {
         ui->lneFileName->setText(strCsvFileName);
+        ui->btReadInputFile->setEnabled(true);
     }
     else
     {
@@ -112,6 +125,10 @@ void DialogUpdateDatabase::on_btReadInputFile_clicked()
                 reElectricityFileData->getQdFirstRecordDate().toString("dd-MMM-yyyy"));
             ui->lneRecordLast->setText(
                 reElectricityFileData->getQdLastRecordDate().toString("dd-MMM-yyyy"));
+            if (reElectricityFileData->getILineTotal() > 0)
+            {
+                ui->btDbLoadRecords->setEnabled(true);
+            }
         }
         else
         {

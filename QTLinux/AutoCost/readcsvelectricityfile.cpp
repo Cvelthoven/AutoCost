@@ -17,11 +17,11 @@
 //
 //  Not already defined in readcsvelectricityfile.h
 //
-#include <QDateTime>
-#include <QStringList>
-#include <QVector>
+#include "postgresqldb.h"
 
-// #include <QDebug>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QStringList>
 
 //---------------------------------------------------------------------------------------
 //
@@ -49,13 +49,13 @@ ReadCsvElectricityFile::ReadCsvElectricityFile()
 //      Marktprijskosten (€),
 //      Leveringskosten (€),
 //      Energiebelasting (€),
-//      Totale variable kosten (€),
+//      Totale variable kosten (€), (not stored)
 //      Vermindering Energiebelasting (€),
 //      Vaste leveringskosten (€),
 //      Netbeheerkosten (€),
-//      Totale vaste kosten (€),
-//      Totale kosten (€),
-//      Geschat
+//      Totale vaste kosten (€), (not stored)
+//      Totale kosten (€), (not stored)
+//      Geschat (not stored)
 //
 //---------------------------------------------------------------------------------------
 void ReadCsvElectricityFile::ConvertLineToRecord(QString strInputLine)
@@ -95,6 +95,8 @@ void ReadCsvElectricityFile::ConvertLineToRecord(QString strInputLine)
     //
     //  Convert the strings to electricity record parts
     //
+    //  Elements 6, 10, 11, 12 are NOT stored these are calculated fields
+    //
     dtDateTime = QDateTime::fromString(stlDataParts[0], "dd-MM-yyyy HH:mm");
     stRecordData.qdRecordDate = dtDateTime.date();
     stRecordData.qtRecordTime = dtDateTime.time();
@@ -103,14 +105,54 @@ void ReadCsvElectricityFile::ConvertLineToRecord(QString strInputLine)
     stRecordData.dMarketPrice = stlDataParts[3].toDouble();
     stRecordData.dDeliveryCost = stlDataParts[4].toDouble();
     stRecordData.dEnergyTax = stlDataParts[5].toDouble();
-    stRecordData.dTotalVariableCost = stlDataParts[6].toDouble();
     stRecordData.dReductionEngeryTax = stlDataParts[7].toDouble();
     stRecordData.dFixedDeliveryCost = stlDataParts[8].toDouble();
     stRecordData.dNetworkCost = stlDataParts[9].toDouble();
-    stRecordData.dTotalFixedCost = stlDataParts[10].toDouble();
-    stRecordData.dTotalCost = stlDataParts[11].toDouble();
 
     vedElectricityRecords.append(stRecordData);
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  DataToDatabase
+//
+//---------------------------------------------------------------------------------------
+int ReadCsvElectricityFile::DataToDatabase()
+{
+    QString strSqlError = "";
+    for (int iCnt1 = 0; iCnt1 < iLineTotal; iCnt1++)
+    {
+        if (InsertElectricityRecord(vedElectricityRecords[iCnt1], 15, strSqlError))
+        {
+            iDbRecordsAdded++;
+        }
+        else
+        {
+            iDbRecordsFailed++;
+        }
+
+    }
+    return 0;
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  getIDbRecordsAdded
+//
+//---------------------------------------------------------------------------------------
+int ReadCsvElectricityFile::getIDbRecordsAdded() const
+{
+    return iDbRecordsAdded;
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  getIDbRecordsFailed
+//
+//---------------------------------------------------------------------------------------
+int ReadCsvElectricityFile::getIDbRecordsFailed() const
+{
+    return iDbRecordsFailed;
 }
 
 //---------------------------------------------------------------------------------------
@@ -141,6 +183,74 @@ QDate ReadCsvElectricityFile::getQdLastRecordDate() const
 QDate ReadCsvElectricityFile::getQdFirstRecordDate() const
 {
     return qdFirstRecordDate;
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  InsertElectricityRecord
+//
+//---------------------------------------------------------------------------------------
+bool ReadCsvElectricityFile::InsertElectricityRecord(const ElectricityData &ElecRecord,
+                             int iPeriodLength,
+                             QString &strSqlError)
+{
+    //-----------------------------------------------------------------------------------
+    //
+    //  Check if database is open
+    //
+    strSqlError.clear();
+    auto &db = PostGreSQLDB::instance();
+    if (!db.isOpen())
+    {
+        strSqlError = "Database connection is not open.";
+        return false;
+    }
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Prepare query
+    //
+    QSqlQuery query(db.database());
+    if (!query.prepare(
+            "INSERT INTO public.\"euElectricityDataMega\" ("
+            "\"euDate\", "
+            "\"euPeriodStart\", "
+            "\"euPeriodLength\", "
+            "\"euElecUsed\", "
+            "\"euElecDeliver\", "
+            "\"euElecMarktPrice\", "
+            "\"euElecDeliveryCost\", "
+            "\"euElecEnergyTax\", "
+            "\"euElecTaxReduction\", "
+            "\"euElecFixedDeliveryCost\", "
+            "\"euElecNetworkCost\") "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"))
+    {
+        strSqlError = query.lastError().text();
+        return false;
+    }
+
+    query.addBindValue(ElecRecord.qdRecordDate);
+    query.addBindValue(ElecRecord.qtRecordTime);
+    query.addBindValue(iPeriodLength);
+    query.addBindValue(ElecRecord.dUsedKWh);
+    query.addBindValue(ElecRecord.dReturnKWh);
+    query.addBindValue(ElecRecord.dMarketPrice);
+    query.addBindValue(ElecRecord.dDeliveryCost);
+    query.addBindValue(ElecRecord.dEnergyTax);
+    query.addBindValue(ElecRecord.dReductionEngeryTax);
+    query.addBindValue(ElecRecord.dFixedDeliveryCost);
+    query.addBindValue(ElecRecord.dNetworkCost);
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Execute query
+    //
+    if (!query.exec()) {
+        strSqlError = query.lastError().text();
+        return false;
+    }
+    return true;
 }
 
 //---------------------------------------------------------------------------------------
