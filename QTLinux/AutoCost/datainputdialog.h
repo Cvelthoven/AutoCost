@@ -14,7 +14,7 @@
 //#include "appsettings.h"
 #include "AutoCost.h"
 #include "appsettingdatamodel.h"
-#include "datainput.h"
+#include "datainputmodel.h"
 #include "electricitycostinputmodel.h"
 
 #include <QDialog>
@@ -145,7 +145,7 @@ private:
     QTime
         tiStartTime;
 
-    DataInput *dbData;
+    DataInputModel *dbData;
 
     AppSettingDataModel* ApplicationConfiguration = nullptr;
     ElectricityCostInputModel *ElectricityCostModel = nullptr;

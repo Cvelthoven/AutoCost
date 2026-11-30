@@ -14,7 +14,6 @@
 #include "appsettingdatamodel.h"
 #include "appsettingsdialog.h"
 #include "averagecostdatamodel.h"
-#include "datainput.h"
 #include "datainputdialog.h"
 #include "detailcostdatamodel.h"
 #include "dialogupdatedatabase.h"
@@ -74,7 +73,6 @@ private:
     //
     AppSettingDataModel* ApplicationConf =nullptr;
     AverageCostDataModel* AverageCostDataModelTable = nullptr;
-    DataInput* ManualData = nullptr;
     DetailCostDataModel* DetailCostDataModelTable = nullptr;
     DialogUpdateDatabase* DlgUpdateDatabase = nullptr;
     ElectricityOverviewDataModel* ElectricityDataModelTable = nullptr;

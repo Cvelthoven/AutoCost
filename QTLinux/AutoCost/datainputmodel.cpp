@@ -29,3 +29,52 @@ DataInputModel::DataInputModel()
 //  Class DataInputModel methods
 //
 //---------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------
+//
+//  setDRecordAmount
+//
+//---------------------------------------------------------------------------------------
+void DataInputModel::setDRecordAmount(double newDRecordAmount)
+{
+    dRecordAmount = newDRecordAmount;
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  setDRecordAmount
+//
+//---------------------------------------------------------------------------------------
+void DataInputModel::setIRecordFrequency(int newIRecordFrequency)
+{
+    iRecordFrequency = newIRecordFrequency;
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  setDRecordAmount
+//
+//---------------------------------------------------------------------------------------
+void DataInputModel::setIRecordType(int newIRecordType)
+{
+    iRecordType = newIRecordType;
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  setDRecordAmount
+//
+//---------------------------------------------------------------------------------------
+void DataInputModel::setQdRecordDate(const QDate &newQdRecordDate)
+{
+    qdRecordDate = newQdRecordDate;
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  setDRecordAmount
+//
+//---------------------------------------------------------------------------------------
+void DataInputModel::setStrRecordDescription(const QString &newStrRecordDescription)
+{
+    strRecordDescription = newStrRecordDescription;
+}

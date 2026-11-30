@@ -14,7 +14,8 @@
 //  Header files
 //
 //---------------------------------------------------------------------------------------
-
+#include <QDate>
+#include <QString>
 
 //---------------------------------------------------------------------------------------
 //
@@ -25,6 +26,30 @@ class DataInputModel
 {
 public:
     DataInputModel();
+
+    void setDRecordAmount(double newDRecordAmount);
+
+    void setIRecordFrequency(int newIRecordFrequency);
+
+    void setIRecordType(int newIRecordType);
+
+    void setQdRecordDate(const QDate &newQdRecordDate);
+
+    void setStrRecordDescription(const QString &newStrRecordDescription);
+
+private:
+    double
+        dRecordAmount;
+
+    int
+        iRecordFrequency = 0,
+        iRecordType = -1;
+
+    QDate
+        qdRecordDate;
+
+    QString
+        strRecordDescription = "";
 };
 
 #endif // DATAINPUTMODEL_H

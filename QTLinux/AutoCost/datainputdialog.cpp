@@ -518,26 +518,26 @@ void DataInputDialog::retrieveData()
 //---------------------------------------------------------------------------------------
 void DataInputDialog::storeData()
 {
-    dbData = new DataInput();
-    dbData->setIRecordType(iCostType);
-    dbData->setDaDate(daRecordDate);
-    dbData->setStrDescription(strDescription);
-    dbData->setDTotalCost(dAmount);
-    if (dbData->addAcAutoCostRecord() == 0)
-    {
-        if (iCostType == CostRecElectricity)
-        {
-            dbData->setBPublicLoadSession(bPublicLoadSession);
-            dbData->setIKmTotal(iMillage);
-            dbData->setDKWhLoaded(dTotalKWh);
-            dbData->setICapBatteryStart(iAccuStartPercentage);
-            dbData->setICapBatteryEnd(iAccuEndPercentage);
-            dbData->setTiStartTime(tiStartTime);
-            if (dbData->addAcElectricityRecord() != 0)
-            {
-                // If insert of acElectricity record fails, a rollback or delete of the
-                // corresponding insert of acAutoCost is required
-            }
-        }
-    }
+    // dbData = new DataInput();
+    // dbData->setIRecordType(iCostType);
+    // dbData->setDaDate(daRecordDate);
+    // dbData->setStrDescription(strDescription);
+    // dbData->setDTotalCost(dAmount);
+    // if (dbData->addAcAutoCostRecord() == 0)
+    // {
+    //     if (iCostType == CostRecElectricity)
+    //     {
+    //         dbData->setBPublicLoadSession(bPublicLoadSession);
+    //         dbData->setIKmTotal(iMillage);
+    //         dbData->setDKWhLoaded(dTotalKWh);
+    //         dbData->setICapBatteryStart(iAccuStartPercentage);
+    //         dbData->setICapBatteryEnd(iAccuEndPercentage);
+    //         dbData->setTiStartTime(tiStartTime);
+    //         if (dbData->addAcElectricityRecord() != 0)
+    //         {
+    //             // If insert of acElectricity record fails, a rollback or delete of the
+    //             // corresponding insert of acAutoCost is required
+    //         }
+    //     }
+    // }
 }

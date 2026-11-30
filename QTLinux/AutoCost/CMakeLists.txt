@@ -36,7 +36,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
 
 
         datainputdialog.h datainputdialog.cpp datainputdialog.ui
-        datainput.h datainput.cpp
+
 
         detailcostdatamodel.h detailcostdatamodel.cpp
         totalcostdatamodel.h totalcostdatamodel.cpp
