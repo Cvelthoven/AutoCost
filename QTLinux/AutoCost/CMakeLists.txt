@@ -49,6 +49,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         appsettingdatamodel.h appsettingdatamodel.cpp
         readcsvelectricityfile.h readcsvelectricityfile.cpp
         dialogupdatedatabase.h dialogupdatedatabase.cpp dialogupdatedatabase.ui
+        datainputmodel.h datainputmodel.cpp
 
 
     )

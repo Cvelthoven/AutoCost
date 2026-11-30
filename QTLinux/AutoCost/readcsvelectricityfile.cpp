@@ -38,7 +38,6 @@ ReadCsvElectricityFile::ReadCsvElectricityFile()
 //  Class ElectricityCostInputModel methods
 //
 //---------------------------------------------------------------------------------------
-//---------------------------------------------------------------------------------------
 //
 //  ConvertLineToRecord
 //

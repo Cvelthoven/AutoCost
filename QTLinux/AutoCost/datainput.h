@@ -1,3 +1,4 @@
+// Will be replaced by class DataInputModel
 //---------------------------------------------------------------------------------------
 //
 //  Module: datainput.h

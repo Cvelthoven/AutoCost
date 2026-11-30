@@ -12,7 +12,7 @@
 
 #include <QAbstractButton>
 #include <QDialogButtonBox>
-#include <QDate>
+//#include <QDate>
 #include <QTime>
 
 #include <QDebug>
