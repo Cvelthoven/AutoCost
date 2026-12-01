@@ -32,6 +32,23 @@ DataInputDialog::DataInputDialog(QWidget *parent,
 
     //-----------------------------------------------------------------------------------
     //
+    //  Disable all input fields except the cost type selection
+    //  To prevent input without a cost type selection
+    //
+    ui->deRecordDate->setEnabled(false);
+    ui->lnDescription->setEnabled(false);
+    ui->lnAmount->setEnabled(false);
+
+    ui->rbPublicLoadSession->setEnabled(false);
+    ui->lnAccuPercentageEnd->setEnabled(false);
+    ui->lnAccuPercentageStart->setEnabled(false);
+    ui->lnKWhMax->setEnabled(false);
+    ui->lnMillage->setEnabled(false);
+    ui->lnTotalKWh->setEnabled(false);
+    ui->teStartTime->setEnabled(false);
+
+    //-----------------------------------------------------------------------------------
+    //
     //  Load application configuration
     //
     ApplicationConfiguration = AppnConf;
@@ -198,6 +215,21 @@ void DataInputDialog::calcNonPublicLoadPerSession(int iColNbChanged)
 
 //---------------------------------------------------------------------------------------
 //
+//  enableNonElectricityFields
+//
+//  Enables the field when a othe cost type then electricity is chosen
+//
+//---------------------------------------------------------------------------------------
+void DataInputDialog::enableNonElectricityFields()
+{
+    ui->deRecordDate->setEnabled(true);
+    ui->lnDescription->setEnabled(true);
+    ui->lnAmount->setEnabled(true);
+
+}
+
+//---------------------------------------------------------------------------------------
+//
 //  getBClosePressed
 //
 //---------------------------------------------------------------------------------------
@@ -273,6 +305,7 @@ void DataInputDialog::on_buttonBox_clicked(QAbstractButton *button)
     case QDialogButtonBox::Apply:
         retrieveData();
         storeData();
+//        resetDialog();
         accept();
         break;
 
@@ -292,7 +325,14 @@ void DataInputDialog::on_buttonBox_clicked(QAbstractButton *button)
     case QDialogButtonBox::Close:
         bClosePressed = true;
         retrieveData();
-        storeData();
+        //-------------------------------------------------------------------------------
+        //
+        //  Check if there is input
+        //
+        if (strDescription.length() > 0)
+        {
+            storeData();
+        }
         accept();
         break;
 
@@ -398,6 +438,17 @@ void DataInputDialog::on_lnTotalKWh_editingFinished()
 
 //---------------------------------------------------------------------------------------
 //
+//  on_rbAccessoires_clicked
+//
+//---------------------------------------------------------------------------------------
+void DataInputDialog::on_rbAccessoires_clicked()
+{
+    iCostType = CostRecAccessory;
+    enableNonElectricityFields();
+}
+
+//---------------------------------------------------------------------------------------
+//
 //  Handle electricity radio button
 //
 //---------------------------------------------------------------------------------------
@@ -417,6 +468,30 @@ void DataInputDialog::on_rbElectricity_toggled(bool checked)
 }
 
 //---------------------------------------------------------------------------------------
+//
+//  on_rbOther_clicked
+//
+//---------------------------------------------------------------------------------------
+void DataInputDialog::on_rbOther_clicked()
+{
+    iCostType = CostRecOther;
+    enableNonElectricityFields();
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  on_rbPeriodic_clicked
+//
+//---------------------------------------------------------------------------------------
+void DataInputDialog::on_rbPeriodic_clicked()
+{
+    iCostType = CostRecPeriodic;
+    enableNonElectricityFields();
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  on_rbPublicLoadSession_toggled
 //
 //  Handle the switch between a non-public and public load session
 //
@@ -518,26 +593,34 @@ void DataInputDialog::retrieveData()
 //---------------------------------------------------------------------------------------
 void DataInputDialog::storeData()
 {
-    // dbData = new DataInput();
-    // dbData->setIRecordType(iCostType);
-    // dbData->setDaDate(daRecordDate);
-    // dbData->setStrDescription(strDescription);
-    // dbData->setDTotalCost(dAmount);
-    // if (dbData->addAcAutoCostRecord() == 0)
-    // {
-    //     if (iCostType == CostRecElectricity)
-    //     {
-    //         dbData->setBPublicLoadSession(bPublicLoadSession);
-    //         dbData->setIKmTotal(iMillage);
-    //         dbData->setDKWhLoaded(dTotalKWh);
-    //         dbData->setICapBatteryStart(iAccuStartPercentage);
-    //         dbData->setICapBatteryEnd(iAccuEndPercentage);
-    //         dbData->setTiStartTime(tiStartTime);
-    //         if (dbData->addAcElectricityRecord() != 0)
-    //         {
-    //             // If insert of acElectricity record fails, a rollback or delete of the
-    //             // corresponding insert of acAutoCost is required
-    //         }
-    //     }
-    // }
+    //-----------------------------------------------------------------------------------
+    //
+    //  Create and fill acAutoCost data record
+    //
+    dbData = new DataInputModel();
+    dbData->setIRecordType(iCostType);
+    dbData->setQdRecordDate(daRecordDate);
+    dbData->setStrRecordDescription(strDescription);
+    dbData->setDRecordAmount(dAmount);
+    dbData->setIRecordFrequency(0);
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Store data into database
+    //
+    if (dbData->dataToDatabase() == 0)
+    {
+        qDebug() << "AutoCost record store succesfull";
+    }
+    else
+    {
+        qDebug() << "AutoCost record store failed";
+    }
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Cleanup for next call
+    //
+    delete dbData;
+
 }

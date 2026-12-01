@@ -436,17 +436,6 @@ int MainWindow::ProgramConfigurationLoad()
 //---------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------
 //
-//  Menu -> File -> Options
-//
-//---------------------------------------------------------------------------------------
-void MainWindow::on_actionOptions_triggered()
-{
-    ApplicationSettings = new AppSettingsDialog(this, ApplicationConf);
-
-}
-
-//---------------------------------------------------------------------------------------
-//
 //  on_actionExit_triggered
 //
 //  Menu -> File -> Exot
@@ -455,18 +444,6 @@ void MainWindow::on_actionOptions_triggered()
 void MainWindow::on_actionExit_triggered()
 {
     exit(0);
-}
-
-//---------------------------------------------------------------------------------------
-//
-//  on_actionStore_Electricity_data_triggered
-//
-//  Menu -> Data input -> Update DB -> Store Electricity data
-//
-//---------------------------------------------------------------------------------------
-void MainWindow::on_actionStore_Electricity_data_triggered()
-{
-    DlgUpdateDatabase = new DialogUpdateDatabase();
 }
 
 //---------------------------------------------------------------------------------------
@@ -490,5 +467,28 @@ void MainWindow::on_actionManual_Data_input_triggered()
             break;
         ManualDataInput->resetDialog();
     }
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  Menu -> File -> Options
+//
+//---------------------------------------------------------------------------------------
+void MainWindow::on_actionOptions_triggered()
+{
+    ApplicationSettings = new AppSettingsDialog(this, ApplicationConf);
 
 }
+
+//---------------------------------------------------------------------------------------
+//
+//  on_actionStore_Electricity_data_triggered
+//
+//  Menu -> Data input -> Update DB -> Store Electricity data
+//
+//---------------------------------------------------------------------------------------
+void MainWindow::on_actionStore_Electricity_data_triggered()
+{
+    DlgUpdateDatabase = new DialogUpdateDatabase();
+}
+

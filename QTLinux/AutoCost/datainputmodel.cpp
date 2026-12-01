@@ -12,7 +12,10 @@
 //
 //  Not already defined in datainputmodel.h
 //
+#include "postgresqldb.h"
 
+#include <QSqlError>
+#include <QSqlQuery>
 
 //---------------------------------------------------------------------------------------
 //
@@ -21,6 +24,11 @@
 //---------------------------------------------------------------------------------------
 DataInputModel::DataInputModel()
 {
+    dRecordAmount = -999999;
+    iRecordFrequency = -1;
+    iRecordType = -1;
+    qdRecordDate.currentDate();
+    strRecordDescription = "";
 
 }
 
@@ -29,6 +37,62 @@ DataInputModel::DataInputModel()
 //  Class DataInputModel methods
 //
 //---------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------
+//
+//  dataToDatabase
+//
+//---------------------------------------------------------------------------------------
+int DataInputModel::dataToDatabase()
+{
+    //-----------------------------------------------------------------------------------
+    //
+    //  Check if database is open
+    //
+    QString strSqlError ="";
+    auto &dbAppDb = PostGreSQLDB::instance();
+    if (!dbAppDb.isOpen())
+    {
+        strSqlError = "Database is not open";
+        return 1;
+    }
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Prepare query
+    //
+    QSqlQuery sqAutoCost(dbAppDb.database());
+    if (!sqAutoCost.prepare(
+            "INSERT INTO public.\"acAutoCost\" ("
+            "\"RecordType\", "
+            "\"Date\", "
+            "\"Description\", "
+            "\"TotalCost\", "
+            "\"Frequency\") "
+            "VALUES(?, ?, ?, ?, ?)"))
+    {
+        strSqlError = sqAutoCost.lastError().text();
+        return 3;
+    }
+
+    sqAutoCost.addBindValue(iRecordType);
+    sqAutoCost.addBindValue(qdRecordDate);
+    sqAutoCost.addBindValue(strRecordDescription);
+    sqAutoCost.addBindValue(dRecordAmount);
+    sqAutoCost.addBindValue(iRecordFrequency);
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Execute query
+    //
+    if (!sqAutoCost.exec())
+    {
+        strSqlError = sqAutoCost.lastError().text();
+        return 4;
+    }
+
+    return 0;
+}
+
 //---------------------------------------------------------------------------------------
 //
 //  setDRecordAmount

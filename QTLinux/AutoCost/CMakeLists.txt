@@ -71,6 +71,12 @@ else()
     endif()
 endif()
 
+# Enable the option to make a differce between production and development
+option(AUTOCOST_DEVELOPMENT "Build for the development environment" OFF)
+if(AUTOCOST_DEVELOPMENT)
+    target_compile_definitions(AutoCost PRIVATE AUTOCOST_DEVELOPMENT)
+endif()
+
 target_link_libraries(AutoCost PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 # Link openssl libraries
 target_link_libraries(AutoCost PRIVATE Qt6::Network)

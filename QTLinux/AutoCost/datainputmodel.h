@@ -27,22 +27,19 @@ class DataInputModel
 public:
     DataInputModel();
 
+    int dataToDatabase();
     void setDRecordAmount(double newDRecordAmount);
-
     void setIRecordFrequency(int newIRecordFrequency);
-
     void setIRecordType(int newIRecordType);
-
     void setQdRecordDate(const QDate &newQdRecordDate);
-
     void setStrRecordDescription(const QString &newStrRecordDescription);
 
 private:
     double
-        dRecordAmount;
+        dRecordAmount = -999999;
 
     int
-        iRecordFrequency = 0,
+        iRecordFrequency = -1,
         iRecordType = -1;
 
     QDate
@@ -50,6 +47,7 @@ private:
 
     QString
         strRecordDescription = "";
+
 };
 
 #endif // DATAINPUTMODEL_H

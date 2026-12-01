@@ -19,6 +19,12 @@
 //
 //---------------------------------------------------------------------------------------
 AppSettingDataModel::AppSettingDataModel()
+// #ifdef AUTOCOST_DEVELOPMENT
+//     : strApplicationName("AutoCostDev")
+// #else
+//     : strApplicationName("AutoCost")
+// #endif
+
 {
     //-----------------------------------------------------------------------------------
     //

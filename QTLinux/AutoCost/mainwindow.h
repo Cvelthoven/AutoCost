@@ -44,12 +44,9 @@ public:
     QTableView DetailCostView;
 
 private slots:
-    void on_actionOptions_triggered();
-
     void on_actionExit_triggered();
-
     void on_actionManual_Data_input_triggered();
-
+    void on_actionOptions_triggered();
     void on_actionStore_Electricity_data_triggered();
 
 private:

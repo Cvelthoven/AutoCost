@@ -77,18 +77,18 @@ private slots:
     //
     //  Slots of dialog
     //
+    void on_deRecordDate_dateChanged(const QDate &date);
     void on_lnAccuPercentageStart_editingFinished();
     void on_lnAccuPercentageEnd_editingFinished();
+    void on_lnKWhMax_editingFinished();     //  Default/Max KWh changed
     void on_lnMillage_editingFinished();
-
+    void on_lnTotalKWh_editingFinished();   // Total KWh changed
+    void on_rbAccessoires_clicked();
     void on_rbElectricity_toggled(bool checked);
-    void on_deRecordDate_dateChanged(const QDate &date);
-
+    void on_rbOther_clicked();
+    void on_rbPeriodic_clicked();
     void on_rbPublicLoadSession_toggled(bool checked);
     void on_teStartTime_userTimeChanged(const QTime &time);
-    void on_lnKWhMax_editingFinished();     //  Default/Max KWh changed
-    void on_lnTotalKWh_editingFinished();   // Total KWh changed
-
 
 private:
     Ui::DataInputDialog *ui;
@@ -99,6 +99,7 @@ private:
     //
     void calcCostNonPublicElectricity();
     void calcNonPublicLoadPerSession(int iColNbChanged);
+    void enableNonElectricityFields();
     void getStartTime();
     void retrieveData();
     void storeData();

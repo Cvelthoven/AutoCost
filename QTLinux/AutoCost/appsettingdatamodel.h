@@ -48,6 +48,7 @@ public:
         //  Configuration for AppSettings
         //
         strApplicationName = "AutoCost",
+//        strApplicationName,
         strApplicationDomain = "CVelthoven.com",
         strApplicationOrganization = "CVelthoven",
 
