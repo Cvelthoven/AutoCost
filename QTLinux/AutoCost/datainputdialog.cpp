@@ -215,6 +215,50 @@ void DataInputDialog::calcNonPublicLoadPerSession(int iColNbChanged)
 
 //---------------------------------------------------------------------------------------
 //
+//  enableElectricityFieldsNonPublic
+//
+//  Enables the fields when electricity non public is chosen
+//
+//---------------------------------------------------------------------------------------
+void DataInputDialog::enableElectricityFieldsNonPublic()
+{
+    ui->deRecordDate->setEnabled(true);
+    ui->lnDescription->setEnabled(true);
+
+    ui->rbPublicLoadSession->setEnabled(true);
+    ui->lnAccuPercentageEnd->setEnabled(true);
+    ui->lnAccuPercentageStart->setEnabled(true);
+    ui->lnKWhMax->setEnabled(true);
+    ui->lnMillage->setEnabled(true);
+    ui->lnTotalKWh->setEnabled(true);
+    ui->teStartTime->setEnabled(true);
+
+}
+//---------------------------------------------------------------------------------------
+//
+//  enableElectricityFieldsPublic
+//
+//  Enables the fields when electricity public is chosen
+//
+//---------------------------------------------------------------------------------------
+void DataInputDialog::enableElectricityFieldsPublic()
+{
+    ui->deRecordDate->setEnabled(true);
+    ui->lnDescription->setEnabled(true);
+    ui->lnAmount->setEnabled(true);
+
+    ui->rbPublicLoadSession->setEnabled(true);
+    ui->lnAccuPercentageEnd->setEnabled(true);
+    ui->lnAccuPercentageStart->setEnabled(true);
+    ui->lnKWhMax->setEnabled(false);
+    ui->lnMillage->setEnabled(true);
+    ui->lnTotalKWh->setEnabled(true);
+    ui->teStartTime->setEnabled(false);
+
+}
+
+//---------------------------------------------------------------------------------------
+//
 //  enableNonElectricityFields
 //
 //  Enables the field when a othe cost type then electricity is chosen
@@ -319,20 +363,21 @@ void DataInputDialog::on_buttonBox_clicked(QAbstractButton *button)
 
     //-----------------------------------------------------------------------------------
     //
-    //  Retrieve the input data and store it in the database
-    //  And close the dialog
+    //  Closes the dialog without saving possible data
+    //
+    //  Needs to be adjusted to save data if data is not yet stored or ask for it
     //
     case QDialogButtonBox::Close:
         bClosePressed = true;
-        retrieveData();
-        //-------------------------------------------------------------------------------
-        //
-        //  Check if there is input
-        //
-        if (strDescription.length() > 0)
-        {
-            storeData();
-        }
+        // retrieveData();
+        // //-------------------------------------------------------------------------------
+        // //
+        // //  Check if there is input
+        // //
+        // if (strDescription.length() > 0) //Not sufficient to prevent invalid records
+        // {
+        //     storeData();
+        // }
         accept();
         break;
 
@@ -457,6 +502,7 @@ void DataInputDialog::on_rbElectricity_toggled(bool checked)
     if (checked)
     {
         iCostType = CostRecElectricity;
+        enableElectricityFieldsNonPublic();
         emit signLoadElectricityDefaults();
 
 //        setElectricityDefaultNonPublic();
@@ -501,6 +547,7 @@ void DataInputDialog::on_rbPublicLoadSession_toggled(bool checked)
     if (checked)
     {
         bPublicLoadSession = true;
+        enableElectricityFieldsPublic();
         emit signLoadElectricityDefaults();
 
 //        setElectricityDefaultNonPublic();

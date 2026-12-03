@@ -99,6 +99,8 @@ private:
     //
     void calcCostNonPublicElectricity();
     void calcNonPublicLoadPerSession(int iColNbChanged);
+    void enableElectricityFieldsNonPublic();
+    void enableElectricityFieldsPublic();
     void enableNonElectricityFields();
     void getStartTime();
     void retrieveData();
