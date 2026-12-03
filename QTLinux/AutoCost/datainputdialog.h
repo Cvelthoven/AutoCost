@@ -31,6 +31,7 @@ class QDialogButtonBox;
 class QAbstractButton;
 class QLineEdit;
 class QLabel;
+class QStatusBar;
 
 //---------------------------------------------------------------------------------------
 //
@@ -104,6 +105,7 @@ private:
     void enableNonElectricityFields();
     void getStartTime();
     void retrieveData();
+    void showStatus(const QString &message, int timeoutMs = 5000);
     void storeData();
 
     //-----------------------------------------------------------------------------------
@@ -152,6 +154,9 @@ private:
 
     AppSettingDataModel* ApplicationConfiguration = nullptr;
     ElectricityCostInputModel *ElectricityCostModel = nullptr;
+
+    QStatusBar *DataInputDialogStatusBar = nullptr;
+
 
 };
 

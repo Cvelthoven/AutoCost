@@ -12,8 +12,7 @@
 
 #include <QAbstractButton>
 #include <QDialogButtonBox>
-//#include <QDate>
-#include <QTime>
+#include <QStatusBar>
 
 #include <QDebug>
 
@@ -29,6 +28,19 @@ DataInputDialog::DataInputDialog(QWidget *parent,
 {
 
     ui->setupUi(this);
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Create a status bar
+    //  Status bar along the bottom edge. The dialog is grown by the bar height
+    //  because the .ui layout uses absolute geometry.
+    //
+    DataInputDialogStatusBar = new QStatusBar(this);
+    DataInputDialogStatusBar->setSizeGripEnabled(false);
+    const int barHeight = 22;
+    resize(width(), height() + barHeight);
+    DataInputDialogStatusBar->setGeometry(0, height() - barHeight, width(), barHeight);
+    DataInputDialogStatusBar->showMessage(tr("Ready"));
 
     //-----------------------------------------------------------------------------------
     //
@@ -349,6 +361,7 @@ void DataInputDialog::on_buttonBox_clicked(QAbstractButton *button)
     case QDialogButtonBox::Apply:
         retrieveData();
         storeData();
+        showStatus(tr("Record saved"));
 //        resetDialog();
         accept();
         break;
@@ -617,6 +630,8 @@ void DataInputDialog::resetDialog()
 
 //---------------------------------------------------------------------------------------
 //
+//  retrieveData
+//
 //  Retrieve input data from dialog
 //  Except the electricity data
 //
@@ -634,6 +649,20 @@ void DataInputDialog::retrieveData()
 }
 
 //---------------------------------------------------------------------------------------
+//
+//  showStatus
+//
+//  Show messages in the status bar of the input dialog
+//
+//---------------------------------------------------------------------------------------
+void DataInputDialog::showStatus(const QString &message, int timeoutMs)
+{
+    DataInputDialogStatusBar->showMessage(message, timeoutMs);
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  storeData
 //
 //  Store the data to the database
 //
