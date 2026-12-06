@@ -40,6 +40,7 @@ private:
 
     int
         iRecordFrequency = -1,
+        iRecordIdInsert = -1,
         iRecordType = -1;
 
     QDate

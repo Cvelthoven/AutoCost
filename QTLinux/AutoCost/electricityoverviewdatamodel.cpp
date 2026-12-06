@@ -70,12 +70,13 @@ void ElectricityOverviewDataModel::loadElectricityData(const DetailCostDataModel
     dTotalKWh = detailModel.getDKWhLoaded();
     dMillageYearStart = detailModel.getDMillageYearStart();
     dMillageYearEnd = detailModel.getDMillageYearEnd();
+    dMillageYearEnd.append(detailModel.getMillageCurrent());// add current for last year
 
     //-----------------------------------------------------------------------------------
     //
     //  Build data for tabledatamodel
     //
-    rebuild(years.size(), [&](int iRowNb, int iColNb) -> QVariant
+    rebuild(dMillageYearEnd.size(), [&](int iRowNb, int iColNb) -> QVariant
     {
         switch (iColNb)
         {

@@ -68,7 +68,8 @@ int DataInputModel::dataToDatabase()
             "\"Description\", "
             "\"TotalCost\", "
             "\"Frequency\") "
-            "VALUES(?, ?, ?, ?, ?)"))
+            "VALUES(?, ?, ?, ?, ?)"
+            " RETURNING \"AutoCostRecID\""))
     {
         strSqlError = sqAutoCost.lastError().text();
         return 3;
@@ -84,7 +85,11 @@ int DataInputModel::dataToDatabase()
     //
     //  Execute query
     //
-    if (!sqAutoCost.exec())
+    if (sqAutoCost.exec())
+    {
+        iRecordIdInsert = sqAutoCost.value(0).toInt();
+    }
+    else
     {
         strSqlError = sqAutoCost.lastError().text();
         return 4;

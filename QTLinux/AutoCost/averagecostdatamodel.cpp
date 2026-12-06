@@ -73,12 +73,13 @@ void AverageCostDataModel::loadCostData(const DetailCostDataModel &detailModel)
     dCostAssesory = detailModel.getTotalAccessory();
     dMillageYearStart = detailModel.getDMillageYearStart();
     dMillageYearEnd = detailModel.getDMillageYearEnd();
+    dMillageYearEnd.append(detailModel.getMillageCurrent());
 
     //-----------------------------------------------------------------------------------
     //
     //  Build data for tabledatamodel
     //
-    rebuild(years.size(), [&](int iRowNb, int iColNb) -> QVariant
+    rebuild(dMillageYearEnd.size(), [&](int iRowNb, int iColNb) -> QVariant
     {
         switch (iColNb)
         {

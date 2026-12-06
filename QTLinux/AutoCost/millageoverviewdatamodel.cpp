@@ -82,6 +82,7 @@ void MillageOverviewDataModel::loadMillageData(const DetailCostDataModel &detail
     dMillageYearStart = detailModel.getDMillageYearStart();
     dMillageCurrent = detailModel.getMillageCurrent();
     dMillageYearEnd = detailModel.getDMillageYearEnd();
+    dMillageYearEnd.append(dMillageCurrent);// add the current millage to years end
     years = detailModel.getYears();
 
     //-----------------------------------------------------------------------------------
@@ -111,8 +112,11 @@ void MillageOverviewDataModel::loadMillageData(const DetailCostDataModel &detail
     //
     //  Build data for tabledatamodel
     //
-    auto millage = [](const QVector<double> &v, int iRowNb) { return QString::number(v.at(iRowNb), 'f', 0); };
-    rebuild(years.size(), [&](int iRowNb, int iColNb) -> QVariant
+    auto millage = [](const QVector<double> &v, int iRowNb)
+    {
+        return QString::number(v.at(iRowNb), 'f', 0);
+    };
+    rebuild(dMillageYearStart.size(), [&](int iRowNb, int iColNb) -> QVariant
     {
         switch (iColNb)
         {

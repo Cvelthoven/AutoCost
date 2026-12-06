@@ -13,10 +13,10 @@
 #include "AutoCost.h"
 #include "detailcostdatamodel.h"
 
-#include <QDateTime>
-#include <QObject>
-#include <QSqlDatabase>
-#include <QSqlError>
+//---------------------------------------------------------------------------------------
+//
+//  Not already defined in detailcostdatamodel.h
+//
 #include <QSqlQuery>
 #include <QSqlRecord>
 
@@ -322,7 +322,10 @@ bool DetailCostDataModel::loadDetailCostData()
                 iElectricityRecID = query.value(iDataColumnNb).toInt();
                 break;
             case DataColElectricityKmTotal:
-                dElectricityTotalKM = query.value(iDataColumnNb).toDouble();
+                if (iAutoCostType == CostRecElectricity)
+                {
+                    dElectricityTotalKM = query.value(iDataColumnNb).toDouble();
+                }
                 break;
             case DataColElectricityKWhLoaded:
                 dElectricityKWhLoaded = query.value(iDataColumnNb).toDouble();
