@@ -560,6 +560,7 @@ void DataInputDialog::on_rbPublicLoadSession_toggled(bool checked)
     if (checked)
     {
         bPublicLoadSession = true;
+        tiStartTime = QTime::fromString("00:00", "HH:mm");
         enableElectricityFieldsPublic();
         emit signLoadElectricityDefaults();
 
@@ -671,7 +672,7 @@ void DataInputDialog::storeData()
 {
     //-----------------------------------------------------------------------------------
     //
-    //  Create and fill acAutoCost data record
+    //  Create and fill DataInputModel instance with the acAutoCost data
     //
     dbData = new DataInputModel();
     dbData->setIRecordType(iCostType);
@@ -679,6 +680,19 @@ void DataInputDialog::storeData()
     dbData->setStrRecordDescription(strDescription);
     dbData->setDRecordAmount(dAmount);
     dbData->setIRecordFrequency(0);
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Add acElectricity data if a load session record
+    //
+    if (iCostType == CostRecElectricity)
+    {
+        dbData->setIRecordKMTotal(iMillage);
+        dbData->setDRecordKWhLoaded(dTotalKWh);
+        dbData->setIRecordCapBatteryStart(iAccuStartPercentage);
+        dbData->setIRecordCapBatteryEnd(iAccuEndPercentage);
+        dbData->setQtRecordTime(tiStartTime);
+    }
 
     //-----------------------------------------------------------------------------------
     //
