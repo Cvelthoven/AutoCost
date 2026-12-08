@@ -49,9 +49,15 @@ AverageCostDataModel::AverageCostDataModel(QObject *parent)
 //  columnAlignment
 //
 //---------------------------------------------------------------------------------------
-Qt::Alignment AverageCostDataModel::columnAlignment(int c) const
+Qt::Alignment AverageCostDataModel::columnAlignment(int column) const
 {
-    return c == AverageCostOverviewYear ? Qt::AlignHCenter : Qt::AlignRight;
+    switch (column)
+    {
+    case AverageCostOverviewYear:
+        return Qt::AlignHCenter | Qt::AlignVCenter;
+    default:
+        return Qt::AlignRight | Qt::AlignVCenter;
+    }
 }
 
 //---------------------------------------------------------------------------------------

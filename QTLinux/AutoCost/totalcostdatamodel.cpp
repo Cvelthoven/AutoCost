@@ -40,7 +40,6 @@ TotalCostDataModel::TotalCostDataModel(QObject *parent)
         "Other",
         "Accessories"
     };
-
 }
 
 //---------------------------------------------------------------------------------------
@@ -52,9 +51,15 @@ TotalCostDataModel::TotalCostDataModel(QObject *parent)
 //  columnCount
 //
 //---------------------------------------------------------------------------------------
-Qt::Alignment TotalCostDataModel::columnAlignment(int c) const
+Qt::Alignment TotalCostDataModel::columnAlignment(int column) const
 {
-    return c == TotalCostViewYear ? Qt::AlignHCenter : Qt::AlignRight;
+    switch (column)
+    {
+    case TotalCostViewYear:
+        return Qt::AlignHCenter | Qt::AlignVCenter;
+    default:
+        return Qt::AlignRight | Qt::AlignVCenter;
+    }
 }
 
 //---------------------------------------------------------------------------------------

@@ -22,7 +22,17 @@
 DataInputElectricityModel::DataInputElectricityModel(QObject *parent)
     : TableDataModel(parent)
 {
-
+    strHeaders = {
+        "time",
+        "KWH",
+        "Price",
+        "KWH",
+        "Price",
+        "KWH",
+        "Price",
+        "KWH",
+        "Price"
+    };
 }
 
 //---------------------------------------------------------------------------------------
@@ -30,3 +40,18 @@ DataInputElectricityModel::DataInputElectricityModel(QObject *parent)
 //  DataInputElectricityModel class methods
 //
 //---------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------
+//
+//  columnAlignment
+//
+//---------------------------------------------------------------------------------------
+Qt::Alignment DataInputElectricityModel::columnAlignment(int column) const
+{
+    switch (column)
+    {
+        case ElectricityDatatInputHour:
+            return Qt::AlignHCenter | Qt::AlignVCenter;
+        default:
+            return Qt::AlignRight | Qt::AlignVCenter;
+    }
+}

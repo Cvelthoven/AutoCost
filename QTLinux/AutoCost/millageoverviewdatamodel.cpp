@@ -12,7 +12,6 @@
 //---------------------------------------------------------------------------------------
 #include "AutoCost.h"
 #include "millageoverviewdatamodel.h"
-//#include "tabledatamodel.h"
 
 #include <QAbstractTableModel>
 #include <QObject>
@@ -61,9 +60,15 @@ MillageOverviewDataModel::MillageOverviewDataModel(QObject *parent,
 //  columnAlignment
 //
 //---------------------------------------------------------------------------------------
-Qt::Alignment MillageOverviewDataModel::columnAlignment(int c) const
+Qt::Alignment MillageOverviewDataModel::columnAlignment(int column) const
 {
-    return c == MillageOverviewYear ? Qt::AlignHCenter : Qt::AlignRight;
+    switch (column)
+    {
+    case MillageOverviewYear:
+        return Qt::AlignHCenter | Qt::AlignVCenter;
+    default:
+        return Qt::AlignRight | Qt::AlignVCenter;
+    }
 }
 
 //---------------------------------------------------------------------------------------

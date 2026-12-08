@@ -46,9 +46,15 @@ ElectricityCostInputModel::ElectricityCostInputModel(QObject *parent)
 //  columnAlignment
 //
 //---------------------------------------------------------------------------------------
-Qt::Alignment ElectricityCostInputModel::columnAlignment(int c) const
+Qt::Alignment ElectricityCostInputModel::columnAlignment(int column) const
 {
-    return c == ElectricityCostInputHour00 ? Qt::AlignHCenter : Qt::AlignRight;
+    switch (column)
+    {
+    case ElectricityCostInputHour00:
+        return Qt::AlignHCenter | Qt::AlignVCenter;
+    default:
+        return Qt::AlignRight | Qt::AlignVCenter;
+    }
 }
 
 //---------------------------------------------------------------------------------------

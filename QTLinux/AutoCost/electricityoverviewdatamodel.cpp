@@ -37,7 +37,6 @@ ElectricityOverviewDataModel::ElectricityOverviewDataModel(QObject *parent)
         "km/KWh",
         "Euro/KWh"
     };
-
 }
 
 //---------------------------------------------------------------------------------------
@@ -49,9 +48,15 @@ ElectricityOverviewDataModel::ElectricityOverviewDataModel(QObject *parent)
 //  columnAlignment
 //
 //---------------------------------------------------------------------------------------
-Qt::Alignment ElectricityOverviewDataModel::columnAlignment(int c) const
+Qt::Alignment ElectricityOverviewDataModel::columnAlignment(int column) const
 {
-    return c == ElectrictyOverviewYear ? Qt::AlignHCenter : Qt::AlignRight;
+    switch (column)
+    {
+    case ElectrictyOverviewYear:
+        return Qt::AlignHCenter | Qt::AlignVCenter;
+    default:
+        return Qt::AlignRight | Qt::AlignVCenter;
+    }
 }
 
 //---------------------------------------------------------------------------------------
