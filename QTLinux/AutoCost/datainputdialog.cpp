@@ -4,7 +4,7 @@
 //
 //---------------------------------------------------------------------------------------
 //
-//  Header files
+//  Header files in not already included in datainputdialog.h
 //
 //---------------------------------------------------------------------------------------
 #include "datainputdialog.h"
@@ -28,6 +28,17 @@ DataInputDialog::DataInputDialog(QWidget *parent,
 {
 
     ui->setupUi(this);
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  ElectricityCostInputModel
+    //  - Create
+    //  - Load data
+    //  - set data model
+    //  - configure view
+    //
+    ElectricityCostModel = new ElectricityCostInputModel(this);
+    ui->tblElectricityCostInput->setModel(ElectricityCostModel);
 
     //-----------------------------------------------------------------------------------
     //
@@ -333,9 +344,7 @@ void DataInputDialog::loadElectricityDefaults()
     //
     //  Create tablemodel
     //
-    ElectricityCostModel = new ElectricityCostInputModel(this);
     ElectricityCostModel->loadDataDefault();
-    ui->tblElectricityCostInput->setModel(ElectricityCostModel);
 
 }
 

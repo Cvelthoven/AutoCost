@@ -59,6 +59,19 @@ Qt::Alignment ElectricityCostInputModel::columnAlignment(int column) const
 
 //---------------------------------------------------------------------------------------
 //
+//  data
+//
+//---------------------------------------------------------------------------------------
+QVariant ElectricityCostInputModel::data(const QModelIndex &index, int role) const
+{
+    if (role == Qt::EditRole)
+        return TableDataModel::data(index, Qt::DisplayRole);
+
+    return TableDataModel::data(index, role);
+}
+
+//---------------------------------------------------------------------------------------
+//
 //  flags
 //
 //---------------------------------------------------------------------------------------
@@ -66,10 +79,11 @@ Qt::ItemFlags ElectricityCostInputModel::flags(const QModelIndex &index) const
 {
     if (!index.isValid())
         return Qt::NoItemFlags;
-    Qt::ItemFlags f = Qt::ItemIsSelectable | Qt::ItemIsEnabled;
-    if (index.column() != ElectricityCostInputHour00 && dDay.isValid())
-        f |= Qt::ItemIsEditable;
-    return f;
+
+    Qt::ItemFlags result = TableDataModel::flags(index);
+    if (index.column() != ElectricityCostInputHour)
+        result |= Qt::ItemIsEditable;
+    return result;
 }
 
 //---------------------------------------------------------------------------------------
@@ -85,11 +99,42 @@ Qt::ItemFlags ElectricityCostInputModel::flags(const QModelIndex &index) const
 //---------------------------------------------------------------------------------------
 bool ElectricityCostInputModel::loadDataDefault()
 {
-    beginResetModel();
-    vPrice = QVector<QVariant>(iSlotsPerDay);
-    vKWh = QVector<QVariant>(iSlotsPerDay);
+    rebuild(24, [](int row, int column) -> QVariant {
+        if (column == ElectricityCostInputHour)
+            return QTime(row, 0).toString("HH:mm");
+        return QVariant(); // Empty input cell
+    });
+    return true;
+}
 
-    endResetModel();
+//---------------------------------------------------------------------------------------
+//
+//  setData
+//
+//---------------------------------------------------------------------------------------
+bool ElectricityCostInputModel::setData(const QModelIndex &index,
+                                        const QVariant &value, int role)
+{
+    if (role != Qt::EditRole || !index.isValid() || index.model() != this ||
+        index.row() < 0 || index.row() >= m_rows.size() ||
+        index.column() <= ElectricityCostInputHour ||
+        index.column() >= strHeaders.size())
+        return false;
+
+    QString text = value.toString().trimmed();
+    text.replace(',', '.');
+
+    QVariant newValue;
+    if (!text.isEmpty()) {
+        bool ok = false;
+        double number = text.toDouble(&ok);
+        if (!ok || number < 0 || !std::isfinite(number))
+            return false;
+        newValue = number;
+    }
+
+    m_rows[index.row()][index.column()] = newValue;
+    emit dataChanged(index, index, {Qt::DisplayRole, Qt::EditRole});
     return true;
 }
 
