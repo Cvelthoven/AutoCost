@@ -50,6 +50,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         readcsvelectricityfile.h readcsvelectricityfile.cpp
         dialogupdatedatabase.h dialogupdatedatabase.cpp dialogupdatedatabase.ui
         datainputmodel.h datainputmodel.cpp
+        datainputelectricitymodel.h datainputelectricitymodel.cpp
 
 
     )

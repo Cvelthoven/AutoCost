@@ -7,12 +7,12 @@
 //
 //---------------------------------------------------------------------------------------
 //
-//  Header files
+//  Header files not already defined in millageoverviewdatamodel.h
 //
 //---------------------------------------------------------------------------------------
 #include "AutoCost.h"
 #include "millageoverviewdatamodel.h"
-#include "tabledatamodel.h"
+//#include "tabledatamodel.h"
 
 #include <QAbstractTableModel>
 #include <QObject>
