@@ -43,6 +43,20 @@ DialogUpdateDatabase::DialogUpdateDatabase(QWidget *parent)
     ui->btDbLoadRecords->setEnabled(false);
     ui->btReadInputFile->setEnabled(false);
 
+    connect(ui->btDbLoadRecords, &QPushButton::clicked,
+            this, &DialogUpdateDatabase::slotbtDbLoadRecords_clicked);
+    connect(ui->btReadInputFile, &QPushButton::clicked,
+            this, &DialogUpdateDatabase::slotbtReadInputFile_clicked);
+    connect(ui->buttonBox, &QDialogButtonBox::clicked,
+            this, &DialogUpdateDatabase::slotbuttonBox_accepted);
+    connect(ui->buttonBox, &QDialogButtonBox::clicked,
+            this, &DialogUpdateDatabase::slotbuttonBox_rejected);
+    connect(ui->lneFileName, &QLineEdit::editingFinished,
+            this, &DialogUpdateDatabase::slotlneFileName_editingFinished);
+    connect(ui->btFileNameBrowse, &QPushButton::clicked,
+            this, &DialogUpdateDatabase::slotbtFileNameBrowse_clicked);
+
+
     //-----------------------------------------------------------------------------------
     //
     //  Execute dialog
@@ -63,10 +77,10 @@ DialogUpdateDatabase::~DialogUpdateDatabase()
 //---------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------
 //
-//  on_btDbLoadRecords_clicked
+//  slotbtDbLoadRecords_clicked
 //
 //---------------------------------------------------------------------------------------
-void DialogUpdateDatabase::on_btDbLoadRecords_clicked()
+void DialogUpdateDatabase::slotbtDbLoadRecords_clicked()
 {
     if (reElectricityFileData->DataToDatabase() == 0)
     {
@@ -80,12 +94,12 @@ void DialogUpdateDatabase::on_btDbLoadRecords_clicked()
 
 //---------------------------------------------------------------------------------------
 //
-//  on_btFileNameBrowse_clicked
+//  slotbtFileNameBrowse_clicked
 //
 //  Allows the user to select a file from the filesystem
 //
 //---------------------------------------------------------------------------------------
-void DialogUpdateDatabase::on_btFileNameBrowse_clicked()
+void DialogUpdateDatabase::slotbtFileNameBrowse_clicked()
 {
     strCsvFileName = QFileDialog::getOpenFileName(this,
                                                     tr("Open electricity data file"),
@@ -106,13 +120,13 @@ void DialogUpdateDatabase::on_btFileNameBrowse_clicked()
 
 //---------------------------------------------------------------------------------------
 //
-//  on_btReadInputFile_clicked
+//  slotbtReadInputFile_clicked
 //
 //  Reads the selected file and shows fileinformation in the dialog
 //  Uses ReadCsvElectricityFile
 //
 //---------------------------------------------------------------------------------------
-void DialogUpdateDatabase::on_btReadInputFile_clicked()
+void DialogUpdateDatabase::slotbtReadInputFile_clicked()
 {
     if (strCsvFileName.length() != 0)
     {
@@ -139,30 +153,30 @@ void DialogUpdateDatabase::on_btReadInputFile_clicked()
 
 //---------------------------------------------------------------------------------------
 //
-//  on_buttonBox_accepted
+//  slotbuttonBox_accepted
 //
 //---------------------------------------------------------------------------------------
-void DialogUpdateDatabase::on_buttonBox_accepted()
+void DialogUpdateDatabase::slotbuttonBox_accepted()
 {
 
 }
 
 //---------------------------------------------------------------------------------------
 //
-//  on_buttonBox_rejected
+//  slotbuttonBox_rejected
 //
 //---------------------------------------------------------------------------------------
-void DialogUpdateDatabase::on_buttonBox_rejected()
+void DialogUpdateDatabase::slotbuttonBox_rejected()
 {
 
 }
 
 //---------------------------------------------------------------------------------------
 //
-//  on_lneFileName_editingFinished
+//  slotlneFileName_editingFinished
 //
 //---------------------------------------------------------------------------------------
-void DialogUpdateDatabase::on_lneFileName_editingFinished()
+void DialogUpdateDatabase::slotlneFileName_editingFinished()
 {
 
 }

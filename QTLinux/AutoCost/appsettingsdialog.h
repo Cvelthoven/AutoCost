@@ -35,7 +35,7 @@ public:
     ~AppSettingsDialog();
 
 private slots:
-    void on_buttonBox_accepted();
+    void hadleInputaccepted();
 
 private:
     Ui::AppSettingsDialog *ui;

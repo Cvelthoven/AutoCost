@@ -32,12 +32,9 @@ AppSettingsDialog::AppSettingsDialog(QWidget *parent,
     //
     int iCnt;
 
-    QString
-        strTempSectionName ="",
-        strTempKeyName = "",
-        strTempKeyValue = "";
-
     ui->setupUi(this);
+    connect(ui->buttonBox, &QDialogButtonBox::accepted,
+            this, &AppSettingsDialog::hadleInputaccepted);
 
     //-----------------------------------------------------------------------------------
     //
@@ -120,7 +117,7 @@ AppSettingsDialog::~AppSettingsDialog()
 //  file
 //
 //---------------------------------------------------------------------------------------
-void AppSettingsDialog::on_buttonBox_accepted()
+void AppSettingsDialog::hadleInputaccepted()
 {
 
     //-----------------------------------------------------------------------------------

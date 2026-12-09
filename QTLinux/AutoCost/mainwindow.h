@@ -44,10 +44,10 @@ public:
     QTableView DetailCostView;
 
 private slots:
-    void on_actionExit_triggered();
-    void on_actionManual_Data_input_triggered();
-    void on_actionOptions_triggered();
-    void on_actionStore_Electricity_data_triggered();
+    void slotActionExit_triggered();
+    void slotActionManual_Data_input_triggered();
+    void slotActionOptions_triggered();
+    void slotActionStore_Electricity_data_triggered();
 
 private:
     Ui::MainWindow *ui;

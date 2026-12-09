@@ -42,13 +42,13 @@ public:
     ~DialogUpdateDatabase();
 
 private slots:
-    void on_btDbLoadRecords_clicked();
-    void on_btReadInputFile_clicked();
-    void on_buttonBox_accepted();
-    void on_buttonBox_rejected();
-    void on_lneFileName_editingFinished();
+    void slotbtDbLoadRecords_clicked();
+    void slotbtReadInputFile_clicked();
+    void slotbuttonBox_accepted();
+    void slotbuttonBox_rejected();
+    void slotlneFileName_editingFinished();
 
-    void on_btFileNameBrowse_clicked();
+    void slotbtFileNameBrowse_clicked();
 
 private:
     Ui::DialogUpdateDatabase *ui;

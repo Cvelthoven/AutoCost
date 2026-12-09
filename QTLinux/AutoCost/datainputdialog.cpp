@@ -31,6 +31,37 @@ DataInputDialog::DataInputDialog(QWidget *parent,
 
     //-----------------------------------------------------------------------------------
     //
+    //  Setup the slots for the dialog
+    //
+    connect(ui->buttonBox, &QDialogButtonBox::clicked,
+            this, &DataInputDialog::slotButtonBoxClicked);
+    connect(ui->deRecordDate, &QDateEdit::dateChanged,
+            this, &DataInputDialog::slotRecordDateChanged);
+    connect(ui->lnAccuPercentageStart, &QLineEdit::editingFinished,
+            this, &DataInputDialog::slotAccuPercentageStartEditingFinished);
+    connect(ui->lnAccuPercentageEnd, &QLineEdit::editingFinished,
+            this, &DataInputDialog::slotAccuPercentageEndEditingFinished);
+    connect(ui->lnKWhMax, &QLineEdit::editingFinished,
+            this, &DataInputDialog::slotKWhMaxEditingFinished);
+    connect(ui->lnMillage, &QLineEdit::editingFinished,
+            this, &DataInputDialog::slotMillageEditingFinished);
+    connect(ui->lnTotalKWh, &QLineEdit::editingFinished,
+            this, &DataInputDialog::slotTotalKWhEditingFinished);
+    connect(ui->rbAccessoires, &QRadioButton::clicked,
+            this, &DataInputDialog::slotAccessoriesClicked);
+    connect(ui->rbElectricity, &QRadioButton::toggled,
+            this, &DataInputDialog::slotElectricityToggled);
+    connect(ui->rbOther, &QRadioButton::clicked,
+            this, &DataInputDialog::slotOtherClicked);
+    connect(ui->rbPeriodic, &QRadioButton::clicked,
+            this, &DataInputDialog::slotPeriodicClicked);
+    connect(ui->rbPublicLoadSession, &QRadioButton::toggled,
+            this, &DataInputDialog::slotPublicLoadSessionToggled);
+    connect(ui->teStartTime, &QTimeEdit::userTimeChanged,
+            this, &DataInputDialog::slotStartTimeChanged);
+
+    //-----------------------------------------------------------------------------------
+    //
     //  ElectricityCostInputModel
     //  - Create
     //  - Load data
@@ -323,37 +354,10 @@ void DataInputDialog::getStartTime()
 
 //---------------------------------------------------------------------------------------
 //
-//  loadElectricityDefaults
-//
-//  Slot: show the default default values of the electricity input:
-//      - default start time of load session
-//      - default max KWh
-//      - default end load session accu percentage
-//
-//---------------------------------------------------------------------------------------
-void DataInputDialog::loadElectricityDefaults()
-{
-    ui->lnDescription->setText("Laden");
-    ui->teStartTime->setDisplayFormat(strStartTimeFormat);
-    ui->teStartTime->setTime(QTime::fromString("00:00"));
-    ui->lnKWhMax->setText(QString::number(ApplicationConfiguration->getDKWhDef(),'f', 1));
-    ui->lnAccuPercentageEnd->setText(QString::number(
-                            ApplicationConfiguration->getIAccuDefEndPercentage()));
-
-    //-----------------------------------------------------------------------------------
-    //
-    //  Create tablemodel
-    //
-    ElectricityCostModel->loadDataDefault();
-
-}
-
-//---------------------------------------------------------------------------------------
-//
 //  Handle different responses on DataInputDialog
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_buttonBox_clicked(QAbstractButton *button)
+void DataInputDialog::slotButtonBoxClicked(QAbstractButton *button)
 {
     //-----------------------------------------------------------------------------------
     //
@@ -371,7 +375,7 @@ void DataInputDialog::on_buttonBox_clicked(QAbstractButton *button)
         retrieveData();
         storeData();
         showStatus(tr("Record saved"));
-//        resetDialog();
+        //        resetDialog();
         accept();
         break;
 
@@ -422,7 +426,7 @@ void DataInputDialog::on_buttonBox_clicked(QAbstractButton *button)
 //  Reset the in-memory electricity input
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_deRecordDate_dateChanged(const QDate &date)
+void DataInputDialog::slotRecordDateChanged(const QDate &date)
 {
     if (ElectricityCostModel)
         ElectricityCostModel->loadDataDefault();
@@ -434,7 +438,7 @@ void DataInputDialog::on_deRecordDate_dateChanged(const QDate &date)
 //  Slot to handle the end percentage af the accu of the loading session
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_lnAccuPercentageEnd_editingFinished()
+void DataInputDialog::slotAccuPercentageStartEditingFinished()
 {
     iAccuEndPercentage = ui->lnAccuPercentageEnd->text().toInt();
 }
@@ -445,7 +449,7 @@ void DataInputDialog::on_lnAccuPercentageEnd_editingFinished()
 //  Slot to handle the start percentage af the accu of the loading session
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_lnAccuPercentageStart_editingFinished()
+void DataInputDialog::slotAccuPercentageEndEditingFinished()
 {
     iAccuStartPercentage = ui->lnAccuPercentageStart->text().toInt();
 }
@@ -455,7 +459,7 @@ void DataInputDialog::on_lnAccuPercentageStart_editingFinished()
 //  Default/Max KWh load session changed
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_lnKWhMax_editingFinished()
+void DataInputDialog::slotKWhMaxEditingFinished()
 {
     dDefaultKWh = ui->lnKWhMax->text().toDouble();
     calcNonPublicLoadPerSession(0);
@@ -468,7 +472,7 @@ void DataInputDialog::on_lnKWhMax_editingFinished()
 //  Slot to handle the millage at the start of a load session
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_lnMillage_editingFinished()
+void DataInputDialog::slotMillageEditingFinished()
 {
     iMillage = ui->lnMillage->text().toInt();
 }
@@ -479,7 +483,7 @@ void DataInputDialog::on_lnMillage_editingFinished()
 //  the default time is loaded in case this is the correct time.
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_lnTotalKWh_editingFinished()
+void DataInputDialog::slotTotalKWhEditingFinished()
 {
     getStartTime();
     dTotalKWh = ui->lnTotalKWh->text().toDouble();
@@ -508,7 +512,7 @@ void DataInputDialog::on_lnTotalKWh_editingFinished()
 //  on_rbAccessoires_clicked
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_rbAccessoires_clicked()
+void DataInputDialog::slotAccessoriesClicked()
 {
     iCostType = CostRecAccessory;
     enableNonElectricityFields();
@@ -519,7 +523,7 @@ void DataInputDialog::on_rbAccessoires_clicked()
 //  Handle electricity radio button
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_rbElectricity_toggled(bool checked)
+void DataInputDialog::slotElectricityToggled(bool checked)
 {
     if (checked)
     {
@@ -527,7 +531,7 @@ void DataInputDialog::on_rbElectricity_toggled(bool checked)
         enableElectricityFieldsNonPublic();
         emit signLoadElectricityDefaults();
 
-//        setElectricityDefaultNonPublic();
+        //        setElectricityDefaultNonPublic();
     }
     else
     {
@@ -540,7 +544,7 @@ void DataInputDialog::on_rbElectricity_toggled(bool checked)
 //  on_rbOther_clicked
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_rbOther_clicked()
+void DataInputDialog::slotOtherClicked()
 {
     iCostType = CostRecOther;
     enableNonElectricityFields();
@@ -551,7 +555,7 @@ void DataInputDialog::on_rbOther_clicked()
 //  on_rbPeriodic_clicked
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_rbPeriodic_clicked()
+void DataInputDialog::slotPeriodicClicked()
 {
     iCostType = CostRecPeriodic;
     enableNonElectricityFields();
@@ -564,7 +568,7 @@ void DataInputDialog::on_rbPeriodic_clicked()
 //  Handle the switch between a non-public and public load session
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_rbPublicLoadSession_toggled(bool checked)
+void DataInputDialog::slotPublicLoadSessionToggled(bool checked)
 {
     if (checked)
     {
@@ -573,7 +577,7 @@ void DataInputDialog::on_rbPublicLoadSession_toggled(bool checked)
         enableElectricityFieldsPublic();
         emit signLoadElectricityDefaults();
 
-//        setElectricityDefaultNonPublic();
+        //        setElectricityDefaultNonPublic();
     }
     else
     {
@@ -586,7 +590,7 @@ void DataInputDialog::on_rbPublicLoadSession_toggled(bool checked)
 //  Retrieve time set by user
 //
 //---------------------------------------------------------------------------------------
-void DataInputDialog::on_teStartTime_userTimeChanged(const QTime &time)
+void DataInputDialog::slotStartTimeChanged(const QTime &time)
 {
     //-----------------------------------------------------------------------------------
     //
@@ -599,6 +603,33 @@ void DataInputDialog::on_teStartTime_userTimeChanged(const QTime &time)
         calcNonPublicLoadPerSession(0);
         calcCostNonPublicElectricity();
     }
+}
+
+//---------------------------------------------------------------------------------------
+//
+//  loadElectricityDefaults
+//
+//  Slot: show the default default values of the electricity input:
+//      - default start time of load session
+//      - default max KWh
+//      - default end load session accu percentage
+//
+//---------------------------------------------------------------------------------------
+void DataInputDialog::loadElectricityDefaults()
+{
+    ui->lnDescription->setText("Laden");
+    ui->teStartTime->setDisplayFormat(strStartTimeFormat);
+    ui->teStartTime->setTime(QTime::fromString("00:00"));
+    ui->lnKWhMax->setText(QString::number(ApplicationConfiguration->getDKWhDef(),'f', 1));
+    ui->lnAccuPercentageEnd->setText(QString::number(
+                            ApplicationConfiguration->getIAccuDefEndPercentage()));
+
+    //-----------------------------------------------------------------------------------
+    //
+    //  Create tablemodel
+    //
+    ElectricityCostModel->loadDataDefault();
+
 }
 
 //---------------------------------------------------------------------------------------

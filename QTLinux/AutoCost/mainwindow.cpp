@@ -48,6 +48,19 @@ MainWindow::MainWindow(QWidget *parent)
 
     //-----------------------------------------------------------------------------------
     //
+    //  Setup slots
+    //
+    connect(ui->actionExit, &QAction::triggered,
+            this, &MainWindow::slotActionExit_triggered);
+    connect(ui->actionOptions, &QAction::triggered,
+            this, &MainWindow::slotActionOptions_triggered);
+    connect(ui->actionManual_Data_input, &QAction::triggered,
+            this, &MainWindow::slotActionManual_Data_input_triggered);
+    connect(ui->actionStore_Electricity_data, &QAction::triggered,
+            this, &MainWindow::slotActionStore_Electricity_data_triggered);
+
+    //-----------------------------------------------------------------------------------
+    //
     //  Create connection to database
     //
     if (ConnectApplicationDataDB() != 0)
@@ -436,22 +449,24 @@ int MainWindow::ProgramConfigurationLoad()
 //---------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------
 //
-//  on_actionExit_triggered
+//  slotActionExit_triggered
 //
 //  Menu -> File -> Exot
 //
 //---------------------------------------------------------------------------------------
-void MainWindow::on_actionExit_triggered()
+void MainWindow::slotActionExit_triggered()
 {
     exit(0);
 }
 
 //---------------------------------------------------------------------------------------
 //
+//  slotActionManual_Data_input_triggered
+//
 //  Menu -> Data input -> Manual input
 //
 //---------------------------------------------------------------------------------------
-void MainWindow::on_actionManual_Data_input_triggered()
+void MainWindow::slotActionManual_Data_input_triggered()
 {
     ManualDataInput = new DataInputDialog(this, ApplicationConf);
 
@@ -459,7 +474,6 @@ void MainWindow::on_actionManual_Data_input_triggered()
     //
     //  Loop to handle multiple record input
     //
-    //-----------------------------------------------------------------------------------
     while (true)
     {
         int rc = ManualDataInput->exec();
@@ -471,10 +485,12 @@ void MainWindow::on_actionManual_Data_input_triggered()
 
 //---------------------------------------------------------------------------------------
 //
+//  slotActionOptions_triggered
+//
 //  Menu -> File -> Options
 //
 //---------------------------------------------------------------------------------------
-void MainWindow::on_actionOptions_triggered()
+void MainWindow::slotActionOptions_triggered()
 {
     ApplicationSettings = new AppSettingsDialog(this, ApplicationConf);
 
@@ -482,12 +498,12 @@ void MainWindow::on_actionOptions_triggered()
 
 //---------------------------------------------------------------------------------------
 //
-//  on_actionStore_Electricity_data_triggered
+//  slotActionStore_Electricity_data_triggered
 //
 //  Menu -> Data input -> Update DB -> Store Electricity data
 //
 //---------------------------------------------------------------------------------------
-void MainWindow::on_actionStore_Electricity_data_triggered()
+void MainWindow::slotActionStore_Electricity_data_triggered()
 {
     DlgUpdateDatabase = new DialogUpdateDatabase();
 }

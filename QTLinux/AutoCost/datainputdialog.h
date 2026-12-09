@@ -72,24 +72,24 @@ signals:
 
 private slots:
     void loadElectricityDefaults(); //  Show defaults electricity input
-    void on_buttonBox_clicked(QAbstractButton *button);
 
     //-----------------------------------------------------------------------------------
     //
     //  Slots of dialog
     //
-    void on_deRecordDate_dateChanged(const QDate &date);
-    void on_lnAccuPercentageStart_editingFinished();
-    void on_lnAccuPercentageEnd_editingFinished();
-    void on_lnKWhMax_editingFinished();     //  Default/Max KWh changed
-    void on_lnMillage_editingFinished();
-    void on_lnTotalKWh_editingFinished();   // Total KWh changed
-    void on_rbAccessoires_clicked();
-    void on_rbElectricity_toggled(bool checked);
-    void on_rbOther_clicked();
-    void on_rbPeriodic_clicked();
-    void on_rbPublicLoadSession_toggled(bool checked);
-    void on_teStartTime_userTimeChanged(const QTime &time);
+    void slotButtonBoxClicked(QAbstractButton *button);
+    void slotRecordDateChanged(const QDate &date);
+    void slotAccuPercentageStartEditingFinished();
+    void slotAccuPercentageEndEditingFinished();
+    void slotKWhMaxEditingFinished();
+    void slotMillageEditingFinished();
+    void slotTotalKWhEditingFinished();
+    void slotAccessoriesClicked();
+    void slotElectricityToggled(bool checked);
+    void slotOtherClicked();
+    void slotPeriodicClicked();
+    void slotPublicLoadSessionToggled(bool checked);
+    void slotStartTimeChanged(const QTime &time);
 
 private:
     Ui::DataInputDialog *ui;
@@ -136,7 +136,6 @@ private:
         iStartHour = 0,
         iStartMinute = 0;
 
-
     QDate
         daRecordDate;
 
@@ -156,7 +155,6 @@ private:
     ElectricityCostInputModel *ElectricityCostModel = nullptr;
 
     QStatusBar *DataInputDialogStatusBar = nullptr;
-
 
 };
 
